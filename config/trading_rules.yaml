@@ -1,0 +1,54 @@
+# JARVIS Trading Rules Configuration
+
+broker:
+  type: oanda  # oanda or ib
+  environment: practice  # practice or live
+
+trading:
+  enabled: true
+  pairs:
+    - EUR/USD
+    - GBP/USD
+    - USD/JPY
+    - AUD/USD
+  timeframe: H1  # M5, M15, H1, H4, D1
+
+strategy:
+  type: hybrid  # momentum, mean_reversion, breakout, hybrid
+  momentum:
+    enabled: true
+    weight: 0.4
+  mean_reversion:
+    enabled: true
+    weight: 0.3
+  breakout:
+    enabled: true
+    weight: 0.3
+
+indicators:
+  rsi:
+    period: 14
+    overbought: 70
+    oversold: 30
+  macd:
+    fast: 12
+    slow: 26
+    signal: 9
+  moving_averages:
+    short: 20
+    long: 50
+
+risk_management:
+  max_daily_loss_percent: 5
+  max_position_size: 0.02  # 2% of account
+  risk_percent_per_trade: 2
+  reward_risk_ratio: 2
+  max_open_positions: 3
+  max_trades_per_day: 5
+  stop_loss_pips: 50
+  take_profit_pips: 100
+
+alerts:
+  email: false
+  slack: false
+  telegram: false
